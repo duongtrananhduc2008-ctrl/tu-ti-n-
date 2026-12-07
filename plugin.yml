@@ -1,0 +1,13 @@
+name: TuTien
+version: 1.0.0
+main: com.tutien.TuTienPlugin
+api-version: '1.20'
+description: He thong tu tien 3 gioi 20 canh gioi
+commands:
+  tutien:
+    description: Lenh tu tien
+    aliases: [tt]
+permissions:
+  tutien.admin:
+    description: Quyen quan tri tu tien
+    default: op
