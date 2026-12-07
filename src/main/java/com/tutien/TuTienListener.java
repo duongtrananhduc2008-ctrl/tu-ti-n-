@@ -36,8 +36,9 @@ public class TuTienListener implements Listener {
     public void onKill(EntityDeathEvent e) {
         Player killer = e.getEntity().getKiller();
         if (killer == null || e.getEntity() instanceof Player) return;
-        double hp = e.getEntity() instanceof LivingEntity le && le.getAttribute(org.bukkit.attribute.Attribute.GENERIC_MAX_HEALTH) != null
-                ? le.getAttribute(org.bukkit.attribute.Attribute.GENERIC_MAX_HEALTH).getValue() : 4;
+        LivingEntity le = e.getEntity();
+        var attr = le.getAttribute(org.bukkit.attribute.Attribute.GENERIC_MAX_HEALTH);
+        double hp = attr != null ? attr.getValue() : 4;
         mgr.addExp(killer, Math.max(1, (long) hp));
     }
 
